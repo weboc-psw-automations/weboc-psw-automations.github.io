@@ -77,6 +77,8 @@ f.onsubmit = async e => {
     { id: "1R3iAX5R2Qk6dtaXKr5g8h21y5vrRNijm", title: "Fetch Warehouse Balances", desc: "Update Warehouse Balances of all Running GDs after the table fully loads." },
     { id: "1smzfbmAo5G09tnMjwdpdMMmu0Yb1wLMn", title: "Fetch Local Balances", desc: "Update Local Purchase Balances of all Running GDs after the table fully loads." },
     { id: "1CnSWbYcrfY-B9TFkN0H2nZKX12D--_uN", title: "Data Posting into Master", desc: "Post Data into the Master Sheet." },
+    { id: "", title: "GD Filing: Export Items + Bond", desc: "Create the items of a new Export GD from your Excel sheet, then attach the bond details." },
+    { id: "", title: "GD Filing: Import Items + SROs", desc: "Create Import GD items with their SROs from your Excel sheet; each row is marked Done or Failed." },
     { id: "1X6_mHjEZ9i-zS3f7uQzyY6O6wy97TiZg", title: "Clean Working Sheet", desc: "Clear All Sheet of the Working Book." },
   ];
   const screen = document.getElementById("screen"), vt = document.getElementById("vt"),

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeBOC / PSW: GD data from WeBOC / PSW straight into Excel</title>
-<meta name="description" content="Desktop tool for clearing agents: login to WeBOC and PSW, read GD data into Excel, download GD PDFs and fetch balances.">
+<meta name="description" content="Desktop tool for clearing agents: login to WeBOC and PSW, read GD data into Excel, download GD PDFs, fetch balances and file GD items (with bond details or SROs) straight from Excel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -127,7 +127,28 @@
     <div class="feat"><div class="fi" aria-hidden="true">🛡️</div><h3>Safe by Design</h3><p>Workbook backup before every run, pause and resume, failed GDs retried next time.</p></div>
     <div class="feat"><div class="fi" aria-hidden="true">🔑</div><h3>Centralized Credential Management</h3><p>Securely manage application passwords and portal credentials for every customer and client from a single dashboard.</p></div>
     <div class="feat"><div class="fi" aria-hidden="true">📁</div><h3>Your Clients. Your Folders. Your Rules</h3><p>Create a dedicated folder for every customer and point it to any drive path you prefer — fully customizable, fully under your control.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📤</div><h3>GD Filing: Export</h3><p>Add the items of a new Export GD from your Excel sheet, then attach the bond details. <a href="#filing">See how →</a></p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📥</div><h3>GD Filing: Import</h3><p>Add Import GD items together with their SROs from your Excel sheet, each row marked Done or Failed. <a href="#filing">See how →</a></p></div>
   </div>
+</section>
+
+<section id="filing">
+  <div class="shd"><span class="eyebrow">New &middot; GD Filing</span><h2>File GD items straight from Excel</h2></div>
+  <p class="sub" style="margin:0 0 18px">Keep your item list in a workbook, open the new GD on <span class="g">WeBOC</span> or <span class="g">PSW</span>, and let the app key in every item for you. Same steps on both portals.</p>
+  <div class="feats" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="feat"><div class="fi" aria-hidden="true">📤</div><h3>Export GD: Items + Bond Details</h3>
+      <p>Reads each item from your sheet and creates it on the Export GD page, then attaches the bond details to the items. Every row gets its own status, so you always know what is filed.</p>
+      <div class="chips"><code>Exp_Itm</code><code>Exp_Bond</code></div></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📥</div><h3>Import GD: Items + SROs</h3>
+      <p>Fills HS code, description, quantities, origin and values, then adds every SRO of the item through SRO Advanced Search (duty, SRO number, serial and an optional description to pick the exact row). The item is saved and its form closed automatically.</p>
+      <div class="chips"><code>Imp_Itm</code><code>Imp_Itm_sro</code></div></div>
+  </div>
+  <div class="flow" style="margin-top:22px">
+    <div class="step"><div class="sn">1</div><div class="sc"><h3>📝 Fill your sheet</h3><p>One row per item; for Import, add the SRO rows of each item in the second sheet.</p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sc"><h3>🖥️ Open the new GD</h3><p>Choose <b>GD Filing</b>, pick <b>Import</b> or <b>Export</b>, and start from the GD page of your portal.</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sc"><h3>✅ Check the status</h3><p>Each row shows <b>Done</b> or <b>Failed</b> with the reason. Items already filed are skipped on the next run.</p></div></div>
+  </div>
+  <p class="sub" style="margin-top:14px">🛡️ If an SRO is not found, the app marks that row Failed, still saves the item, and keeps a screenshot for support. <a href="#tutorials">Watch the tutorials →</a></p>
 </section>
 
 <section id="clients">
@@ -227,6 +248,8 @@
       <details><summary>Windows says "unknown publisher".</summary><p>The app is not code-signed yet, so Windows SmartScreen may warn. Choose More info, then Run anyway.</p></details>
       <details><summary>What does the demo include?</summary><p>Full features on GD data from the last 10 days. A subscription unlocks full history.</p></details>
       <details><summary>Can I move to another PC?</summary><p>Yes. Copy your data folder and the app. Nothing is tied to one PC.</p></details>
+      <details><summary>What is GD Filing?</summary><p>It keys in the items of a new GD for you from your Excel sheet: items with bond details for Export, items with SROs for Import. It works on both WeBOC and PSW.</p></details>
+      <details><summary>Will filing add the same item twice?</summary><p>Rows already marked Done are skipped, and only blank or Failed rows are filed again. The app does not look at items already on the portal, so keep the Status column as it is.</p></details>
       <details><summary>How do I renew?</summary><p>Paste the new licence key or replace the file. No new installation is needed.</p></details>
     </div>
   </div>
@@ -270,7 +293,7 @@
       </div>
       <nav aria-label="Footer">
         <h4>Explore</h4>
-        <a href="#features">Features</a><a href="#tutorials">Tutorials</a><a href="#start">Get started</a><a href="#pricing">Pricing</a><a href="#testimonials">Testimonials</a><a href="#team">Team</a><a href="#faq">FAQ</a>
+        <a href="#features">Features</a><a href="#filing">GD Filing</a><a href="#tutorials">Tutorials</a><a href="#start">Get started</a><a href="#pricing">Pricing</a><a href="#testimonials">Testimonials</a><a href="#team">Team</a><a href="#faq">FAQ</a>
       </nav>
       <div>
         <h4>Contact</h4>
@@ -301,7 +324,7 @@
       <div><label for="p"><span class="g">PSW</span> ID</label>
       <input id="p" name="psw_id" type="text" autocomplete="off" maxlength="13" placeholder="UN-00-0123396"></div>
     </div>
-    <p class="sub" style="margin:10px 0 0">Enter at least one ID (leave the other blank). <b>Do not enter passwords.</b></p>
+    <p class="sub" style="margin:10px 0 0">Enter at least one ID. If you don't have both IDs, (leave the other blank). <br/><b>Do not enter passwords.</b></p>
     <label class="chk"><input id="c" type="checkbox" required> I agree you may store these details to issue my licence.</label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p id="msg" role="status"></p>
