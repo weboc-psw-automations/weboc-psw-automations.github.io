@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeBOC / PSW: GD data from WeBOC / PSW straight into Excel</title>
+<meta name="description" content="Desktop tool for clearing agents: login to WeBOC and PSW, read GD data into Excel, download GD PDFs, fetch balances and file GD items (with bond details or SROs) straight from Excel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="./js/theme-init.js"></script>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body id="top">
+<header>
+  <div class="w">
+    <span class="logo">WeBOC / PSW Automations</span>
+    <div class="hr">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="#tutorials" class="sub">Tutorials</a>
+        <a href="#pricing" class="sub">Pricing</a>
+        <a href="#testimonials" class="sub">Testimonials</a>
+        <a href="#team" class="sub">Team</a>
+        <a href="#faq" class="sub">FAQ</a>
+      </nav>
+      <button class="tt" id="tt" type="button" aria-label="Switch theme"></button>
+    </div>
+  </div>
+</header>
+
+<main class="w">
+<div class="hero">
+  <div>
+    <h1>Your GD data from <span class="g">WeBOC</span> and <span class="g">PSW</span>, straight into Excel.</h1>
+    <p>From login to ledger — <span class="g">WeBOC</span> / <span class="g">PSW</span> reads each Goods Declaration, populates your workbook, downloads the PDFs, and retrieves balances. Engineered for accuracy and built for low-bandwidth environments.</p>
+  
+    <button class="btn" id="dl">Download for Windows</button>
+    <p class="sub" style="margin-top:12px">Free demo included: the real app on your portal, within a time limit. Needs Windows, Microsoft Excel and Google Chrome.</p>
+  </div>
+  <div class="sheet" role="group" aria-label="Example of the status column the app fills in">
+    <div class="sbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>GD_Tracker.xlsx</span><span class="live">Running</span></div>
+    <div class="shead"><span>GD No</span><span>Status</span></div>
+    <div class="srow"><span class="no">GD-0001</span><span class="st s-ok"><span class="ico" aria-hidden="true">✅</span><span><b>Done</b><small>Details saved to Excel</small></span></span></div>
+    <div class="srow"><span class="no">GD-0002</span><span class="st s-ok"><span class="ico" aria-hidden="true">📄</span><span><b>GD Downloaded!</b><small>All parts merged into one PDF</small></span></span></div>
+    <div class="srow"><span class="no">GD-0003</span><span class="st s-bad"><span class="ico" aria-hidden="true">⚠️</span><span><b>Failed: network</b><small>🔁 Retried automatically next run</small></span></span></div>
+    <div class="srow"><span class="no">GD-0004</span><span class="st s-ok"><span class="ico" aria-hidden="true">💰</span><span><b>Updated Balance</b><small>Warehouse &amp; Local balance fetched</small></span></span></div>
+    <div class="sfoot"><div class="prog" aria-hidden="true"><i></i></div><span>3 of 4 completed &middot; 1 will retry &middot; 🛡️ Backup saved before run</span></div>
+  </div>
+</div>
+
+<section id="offer">
+  <div class="ob">
+    <div class="ob-l">
+      <span class="ob-tag">🚀 Limited-time launch offer</span>
+      <h2>Limited-Time Launch Offer – Get <span class="hl">50% OFF!</span></h2>
+      <p class="ob-lead">Transform the way you manage <b>WeBOC</b> &amp; <b>PSW</b> operations — at half the regular monthly price!</p>
+      <p>We're celebrating the launch of our application with an exclusive 50% discount. Don't miss this opportunity to automate your routine work, improve accuracy and make better use of your valuable time.</p>
+      <div class="ob-cta"><button class="btn ob-b1" id="dl3" type="button">▶ Try Free Demo</button><a class="btn ob-b2" href="#pricing">Claim 50% OFF</a></div>
+      <p class="ob-note">* Launch price applies to a minimum 6-month term, billed Rs. 30,000 for 6 months.</p>
+    </div>
+    <div class="ob-r" aria-label="Launch price compared with regular price">
+      <div class="pcmp">
+        <div class="pold"><span>Regular price</span><s>Rs. 10,000</s><small>per month</small></div>
+        <div class="parr" aria-hidden="true">↓</div>
+        <div class="pnew"><span>Launch price</span><b>Rs. 5,000</b><small>per month</small></div>
+        <div class="psave">You save Rs. 5,000 every month</div>
+        <div class="pmin">Minimum 6 months &middot; Rs. 30,000 total (regular Rs. 60,000)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shd" style="margin-top:34px"><span class="eyebrow">Why try it</span><h2>Why should you try the app?</h2></div>
+  <div class="why">
+    <div class="wc" style="--c:#f97316"><div class="wi" aria-hidden="true">⚡</div><h3>Save Valuable Time</h3><p>Automate repetitive tasks and process large volumes of GD data faster.</p></div>
+    <div class="wc" style="--c:#2563eb"><div class="wi" aria-hidden="true">👥</div><h3>Reduce Manpower Costs</h3><p>Handle more client work without proportionately increasing your workforce.</p></div>
+    <div class="wc" style="--c:#e11d48"><div class="wi" aria-hidden="true">🎯</div><h3>Improve Accuracy</h3><p>Minimize manual data entry and reduce the risk of human error.</p></div>
+    <div class="wc" style="--c:#059669"><div class="wi" aria-hidden="true">📊</div><h3>Boost Productivity</h3><p>Manage GD lists, detailed declarations, PDFs and balances directly through Excel.</p></div>
+    <div class="wc" style="--c:#7c3aed"><div class="wi" aria-hidden="true">🏢</div><h3>Manage More Clients</h3><p>Handle multiple customers, sister concerns or group companies through one centralized profile.</p></div>
+    <div class="wc" style="--c:#0891b2"><div class="wi" aria-hidden="true">🛡️</div><h3>Work with Confidence</h3><p>Benefit from automated backups, resumable operations and secure local data handling.</p></div>
+    <div class="wc" style="--c:#d97706"><div class="wi" aria-hidden="true">🔎</div><h3>Know Exactly What Went Wrong</h3><p>Every row is marked Done or Failed with the reason, and a screenshot is saved for support. Fix it and re-run only what failed.</p></div>
+    <div class="wc" style="--c:#4f46e5"><div class="wi" aria-hidden="true">🔁</div><h3>One Sheet. Two Portals. Zero Retyping</h3><p>Fill the same Excel layout once and run it on WeBOC or PSW. Your team learns the steps once and uses them everywhere.</p></div>
+    <div class="wc" style="--c:#be185d"><div class="wi" aria-hidden="true">✅</div><h3>Proof of Work in Your Own Sheet</h3><p>Every item and SRO row carries a status you can show your client, so you always know what was filed.</p></div>
+  </div>
+
+  <div class="demo">
+    <div class="demo-l">
+      <span class="dbadge">✨ Not just a tutorial</span>
+      <h3>Experience It Before You Decide!</h3>
+      <p class="dlead">The Free Demo is <b>not a video or a walkthrough</b>. You get the <b>real app</b>: run complete operations on your own portal and use every feature, within a set limit and timeframe.</p>
+      <div class="dtiles">
+        <div class="dt"><span aria-hidden="true">🌐</span><b>Your real portal</b><small>Complete operations</small></div>
+        <div class="dt"><span aria-hidden="true">🧰</span><b>All app features</b><small>Every feature included</small></div>
+        <div class="dt"><span aria-hidden="true">⏱️</span><b>Limited period</b><small>Within a set limit</small></div>
+      </div>
+    </div>
+    <div class="demo-r">
+      <p class="dres">See what you <b>save</b>, <b>gain</b> and <b>improve</b> for a <b>very small cost</b>.</p>
+      <p class="dnote">The more GDs and clients you handle, the more you save.</p>
+      <p class="dfire">🔥 Launch offer: 50% OFF (min. 6 months)</p>
+      <button class="btn ob-b1" id="dl4" type="button">▶ Start Free Demo</button>
+      <a class="dlink" href="#tutorials">or watch how it works →</a>
+    </div>
+  </div>
+</section>
+
+<section id="tutorials">
+  <h2>Watch how it works</h2>
+  <p class="sub" style="margin:0">Short step-by-step videos. Pick a lesson and press play.</p>
+  <div class="tut">
+    <div>
+      <div class="screen" id="screen"></div>
+      <div class="vmeta"><h3 id="vt"></h3><p id="vd"></p></div>
+    </div>
+    <div class="listwrap"><div class="list" id="vlist" role="list" aria-label="Tutorial videos"></div></div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="shd"><span class="eyebrow">Features</span><h2>What it does</h2></div>
+  <div class="feats">
+    <div class="feat"><div class="fi" aria-hidden="true">🔐</div><h3>Login</h3><p>Signs in to <span class="g">WeBOC</span> or <span class="g">PSW</span>. A wrong password stops after one attempt, so there is no lockout risk.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📋</div><h3>GD List</h3><p>Import or Export, by date range or month. Multi-page, no duplicates.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">🧾</div><h3>GD Detail</h3><p>All GD data — packages, EIF/EF, items with duties, and bond entries.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📄</div><h3>GD Download</h3><p>Prints all parts and merges them into one PDF per GD.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">💰</div><h3>Balance</h3><p>Fetches warehouse and local balances, stored only after the table fully loads.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📊</div><h3>Data Posting</h3><p>Posts data into the Master Workbook for further reporting and analysis.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📤</div><h3>GD Filing: Export</h3><p>Add the items of a new Export GD from your Excel sheet, then attach the bond details. <a href="#filing">See how →</a></p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📥</div><h3>GD Filing: Import</h3><p>Add Import GD items together with their SROs from your Excel sheet, each row marked Done or Failed. <a href="#filing">See how →</a></p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">🛡️</div><h3>Safe by Design</h3><p>Workbook backup before every run, pause and resume, failed GDs retried next time.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">🔑</div><h3>Centralized Credential Management</h3><p>Securely manage application passwords and portal credentials for every customer and client from a single dashboard.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📁</div><h3>Your Clients. Your Folders. Your Rules</h3><p>Create a dedicated folder for every customer and point it to any drive path you prefer — fully customizable, fully under your control.</p></div>
+    <div class="feat"><div class="fi" aria-hidden="true">🎯</div><h3>Picks the Right SRO, Not Just the First</h3><p>When the portal lists several SROs, the app matches the exact row by serial, SRO number and your optional description, so the correct exemption goes on the item.</p></div>
+  </div>
+</section>
+
+<section id="filing">
+  <div class="shd"><span class="eyebrow">New &middot; GD Filing</span><h2>File GD items straight from Excel</h2></div>
+  <p class="sub" style="margin:0 0 18px">Keep your item list in a workbook, open the new GD on <span class="g">WeBOC</span> or <span class="g">PSW</span>, and let the app key in every item for you. Same steps on both portals.</p>
+  <div class="feats" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="feat"><div class="fi" aria-hidden="true">📤</div><h3>Export GD: Items + Bond Details</h3>
+      <p>Reads each item from your sheet and creates it on the Export GD page, then attaches the bond details to the items. Every row gets its own status, so you always know what is filed.</p>
+      <div class="chips"><code>Exp_Itm</code><code>Exp_Bond</code></div></div>
+    <div class="feat"><div class="fi" aria-hidden="true">📥</div><h3>Import GD: Items + SROs</h3>
+      <p>Fills HS code, description, quantities, origin and values, then adds every SRO of the item through SRO Advanced Search (duty, SRO number, serial and an optional description to pick the exact row). The item is saved and its form closed automatically.</p>
+      <div class="chips"><code>Imp_Itm</code><code>Imp_Itm_sro</code></div></div>
+  </div>
+  <div class="flow" style="margin-top:22px">
+    <div class="step"><div class="sn">1</div><div class="sc"><h3>📝 Fill your sheet</h3><p>One row per item; for Import, add the SRO rows of each item in the second sheet.</p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sc"><h3>🖥️ Open the new GD</h3><p>Choose <b>GD Filing</b>, pick <b>Import</b> or <b>Export</b>, and start from the GD page of your portal.</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sc"><h3>✅ Check the status</h3><p>Each row shows <b>Done</b> or <b>Failed</b> with the reason. Items already filed are skipped on the next run.</p></div></div>
+  </div>
+  <p class="sub" style="margin-top:14px">🛡️ If an SRO is not found, the app marks that row Failed, still saves the item, and keeps a screenshot for support. <a href="#tutorials">Watch the tutorials →</a></p>
+</section>
+
+<section id="clients">
+  <div class="shd"><span class="eyebrow">Multi-client</span><h2>Many customers? One profile.</h2></div>
+  <div class="mc">
+    <div class="mc-l">
+      <div class="mc-card">
+        <span class="mc-badge">★ Top pick for clearing agents</span>
+        <h3>Manage Multiple Clients</h3>
+        <p>Group of Companies, Sister Concerns or Agents with several clients no longer need a separate setup for each. <b>One profile holds all your customers</b> — pick the customer at login and work.</p>
+        <div class="mc-eq" aria-hidden="true"><b>1</b><span>profile</span><i>→</i><b>All</b><span>your clients</span></div>
+      </div>
+      <div class="mc-chips">
+        <div class="mch" style="--c:#f97316"><span aria-hidden="true">🔑</span>Own login</div>
+        <div class="mch" style="--c:#2563eb"><span aria-hidden="true">🔒</span>Own password</div>
+        <div class="mch" style="--c:#059669"><span aria-hidden="true">📁</span>Own data folder</div>
+        <div class="mch" style="--c:#7c3aed"><span aria-hidden="true">🌐</span>Own browser profile</div>
+      </div>
+      <ul class="mc-ul">
+        <li>Switch customers at login, no separate setup</li>
+        <li>Handle more clients without adding headcount</li>
+        <li>Every client's data stays in its own folder</li>
+      </ul>
+    </div>
+    <div class="mc-r">
+      <svg viewBox="0 0 440 360" role="img" aria-label="One profile connected to Customer A, Customer B, Customer C and a sister concern">
+        <defs><linearGradient id="hubg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#8b5cf6"/><stop offset="1" style="stop-color:#06b6d4"/></linearGradient></defs>
+        <g class="lines" fill="none" stroke-width="2.5" stroke-linecap="round">
+          <path class="flow" style="stroke:#f97316" d="M220 180 L100 78"/>
+          <path class="flow" style="stroke:#2563eb" d="M220 180 L340 78"/>
+          <path class="flow" style="stroke:#059669" d="M220 180 L100 282"/>
+          <path class="flow" style="stroke:#7c3aed" d="M220 180 L340 282"/>
+        </g>
+        <g class="node"><rect x="30" y="50" width="140" height="56" rx="12" style="stroke:#f97316"/><text x="100" y="74" text-anchor="middle">Customer A</text><text x="100" y="92" text-anchor="middle" class="s">own login &amp; folder</text></g>
+        <g class="node"><rect x="270" y="50" width="140" height="56" rx="12" style="stroke:#2563eb"/><text x="340" y="74" text-anchor="middle">Customer B</text><text x="340" y="92" text-anchor="middle" class="s">own login &amp; folder</text></g>
+        <g class="node"><rect x="30" y="254" width="140" height="56" rx="12" style="stroke:#059669"/><text x="100" y="278" text-anchor="middle">Customer C</text><text x="100" y="296" text-anchor="middle" class="s">own login &amp; folder</text></g>
+        <g class="node"><rect x="270" y="254" width="140" height="56" rx="12" style="stroke:#7c3aed"/><text x="340" y="278" text-anchor="middle">Sister concern</text><text x="340" y="296" text-anchor="middle" class="s">own login &amp; folder</text></g>
+        <circle cx="220" cy="180" r="62" fill="#8b5cf6" opacity=".2" class="pulse"/>
+        <circle cx="220" cy="180" r="50" fill="url(#hubg)"/>
+        <text x="220" y="176" text-anchor="middle" class="hub">Your</text>
+        <text x="220" y="194" text-anchor="middle" class="hub">profile</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="shd"><span class="eyebrow">3 simple steps</span><h2>Get started</h2></div>
+  <div class="flow">
+    <div class="step"><div class="sn">1</div><div class="sc"><h3>📥 Download</h3><p>Click <b>Download</b> and share your email and your <span class="g">WeBOC</span> or <span class="g">PSW</span> ID (one is enough). Never your passwords.</p></div></div>
+    <div class="step"><div class="sn">2</div><div class="sc"><h3>📧 Get your licence</h3><p>We issue your profile and licence file and send them to your email.</p></div></div>
+    <div class="step"><div class="sn">3</div><div class="sc"><h3>🚀 Run the app</h3><p>Put these in one folder and start the app. Set your own passwords inside it.</p><div class="chips"><code>App.exe</code><code>profiles.enc</code><code>license.key</code></div></div></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="shd"><span class="eyebrow">Pricing</span><h2>Simple plans. Pick one to subscribe.</h2></div>
+  <p class="sub" style="margin:0">Choose a plan below. Payment details will open in a pop-up.</p>
+  <div class="plans" id="plans" role="group" aria-label="Pricing plans"></div>
+  <div class="incw"><h3>Every plan includes the full app</h3><div class="inc" id="inc"></div></div>
+
+  <dialog id="pay" aria-label="Payment details"><button class="dx" id="payx" type="button" aria-label="Close">&#10005;</button>
+    <div class="sel"><span>Selected plan: <b id="spn"></b></span><span>Amount to transfer: <b id="spa"></b></span></div>
+    <h2>How to subscribe</h2>
+    <div class="pgrid">
+      <div>
+        <p style="margin:0"><b>1. Choose payment method</b></p>
+        <div class="methods" id="methods" role="group" aria-label="Payment method"></div>
+        <p class="mnote" id="mnote"></p>
+        <div class="qrbox">
+          <img id="qr" alt="" width="220" height="220">
+          <p class="nq" id="nq">QR code coming soon. Please use the account details below.</p>
+          <ul class="acct" id="acct"></ul>
+        </div>
+      </div>
+      <ol class="how" start="2">
+        <li><p><b>Transfer the amount</b> shown above using the selected method (scan the QR code or use the account details).</p></li>
+        <li><p><b>Submit your proof.</b> After transfer, fill in the form with your email, Transaction ID and transfer screenshot.</p></li>
+        <li><p><b>Get activated.</b> Our support team will activate your account after verification.</p></li>
+      </ol>
+      <div id="pfw"></div>
+    </div>
+  </dialog>
+</section>
+
+<section id="faq">
+  <div class="faq">
+    <aside>
+      <span class="eyebrow">FAQ</span><h2>Questions? We have answers.</h2>
+      <p>Can't find what you need? Reach our support team directly.</p>
+      <div class="contact">
+        <a class="btn" href="mailto:automate4results@gmail.com">✉️ Email us</a>
+        <a class="btn ghost" href="https://wa.me/923212121147" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </aside>
+    <div class="qa">
+      <details open><summary>Do you see my passwords?</summary><p>No. You enter them inside the app on your PC. They are stored only in your own encrypted profile.</p></details>
+      <details><summary>Windows says "unknown publisher".</summary><p>The app is not code-signed yet, so Windows SmartScreen may warn. Choose More info, then Run anyway.</p></details>
+      <details><summary>What does the demo include?</summary><p>Full features on GD data from the last 10 days. A subscription unlocks full history.</p></details>
+      <details><summary>Can I move to another PC?</summary><p>Yes. Copy your data folder and the app. Nothing is tied to one PC.</p></details>
+      <details><summary>What is GD Filing?</summary><p>It keys in the items of a new GD for you from your Excel sheet: items with bond details for Export, items with SROs for Import. It works on both WeBOC and PSW.</p></details>
+      <details><summary>Will filing add the same item twice?</summary><p>Rows already marked Done are skipped, and only blank or Failed rows are filed again. The app does not look at items already on the portal, so keep the Status column as it is.</p></details>
+      <details><summary>How do I renew?</summary><p>Paste the new licence key or replace the file. No new installation is needed.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW: TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="shd"><span class="eyebrow">Testimonials</span><h2>What our users say</h2></div>
+  <p class="sub" style="margin:0">Approved feedback from app users appears here.</p>
+
+  <div class="tst">
+    <div class="tst-track" id="tstTrack" aria-label="Testimonials carousel" role="region"></div>
+    <div class="tst-nav">
+      <button class="tst-btn" id="tstPrev" type="button" aria-label="Previous testimonial">‹</button>
+      <button class="tst-btn" id="tstNext" type="button" aria-label="Next testimonial">›</button>
+    </div>
+    <div class="tst-dots" id="tstDots" aria-hidden="true"></div>
+  </div>
+  <div class="fbcta">
+    <button class="btn" id="fbOpen" type="button">✍ Share your feedback</button>
+    <p class="sub">For app users. Your review appears after approval.</p>
+  </div>
+</section>
+
+<!-- ===== NEW: OUR TEAM ===== -->
+<section id="team">
+  <div class="shd"><span class="eyebrow">Meet the Team</span><h2>The People Behind the App</h2></div>
+  <p class="sub" style="margin:0">A small team building tools for clearing agents, importers and exporters.</p>
+
+  <div class="team" id="teamGrid"></div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="fgrid">
+      <div>
+        <div class="flogo">WeBOC / PSW Automations</div>
+        <p>GD data from WeBOC and PSW straight into Excel. Built for clearing agents.</p>
+        <button class="btn light" id="dl2" type="button">Download for Windows</button>
+      </div>
+      <nav aria-label="Footer">
+        <h4>Explore</h4>
+        <a href="#features">Features</a><a href="#filing">GD Filing</a><a href="#tutorials">Tutorials</a><a href="#start">Get started</a><a href="#pricing">Pricing</a><a href="#testimonials">Testimonials</a><a href="#team">Team</a><a href="#faq">FAQ</a>
+      </nav>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:automate4results@gmail.com">✉️ automate4results@gmail.com</a>
+        <a href="https://wa.me/923212121147" target="_blank" rel="noopener">💬 0321-212-1147</a>
+      </div>
+    </div>
+    <div class="fbar"><span>&copy; 2026 WeBOC / PSW Automations. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <button class="dx" id="dx" type="button" aria-label="Close">&#10005;</button>
+  <form id="f" novalidate>
+    <h2>Get the download App</h2>
+    <p class="sub">We use these details only to issue your profile and licence.</p>
+    <div class="dg">
+      <div><label for="g">Email address</label>
+      <input id="g" name="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+      <div><label for="co">Company name</label>
+      <input id="co" name="company" type="text" autocomplete="organization" maxlength="100" required></div>
+      <div><label for="cp">Contact person</label>
+      <input id="cp" name="contact_person" type="text" autocomplete="name" maxlength="80" required></div>
+      <div><label for="cn">Contact number</label>
+      <input id="cn" name="contact_number" type="text" inputmode="tel" autocomplete="tel" placeholder="03XX-XXXXXXX" maxlength="20" required></div>
+      <div><label for="w"><span class="g">WeBOC</span> ID</label>
+      <input id="w" name="weboc_id" type="text" autocomplete="off" maxlength="12" placeholder="TR-0-0123456 or CA-0-1234567"></div>
+      <div><label for="p"><span class="g">PSW</span> ID</label>
+      <input id="p" name="psw_id" type="text" autocomplete="off" maxlength="13" placeholder="UN-00-0123396"></div>
+    </div>
+    <p class="sub" style="margin:10px 0 0">Enter at least one ID. If you don't have both IDs, (leave the other blank). <br/><b>Do not enter passwords.</b></p>
+    <label class="chk"><input id="c" type="checkbox" required> I agree you may store these details to issue my licence.</label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="msg" role="status"></p>
+    <div class="row">
+      <button class="btn" id="go" type="submit">Continue</button>
+      <button class="btn ghost" id="x" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog> 
+
+
+
+
+
+
+
+<dialog id="fbd" aria-label="Share your feedback">
+  <button class="dx" id="fbx" type="button" aria-label="Close">&#10005;</button>
+
+  <div id="fbs1">
+    <h2>Share your feedback</h2>
+    <p class="sub">For app users. We email a 6-digit code to confirm it is you. Your review is published after approval.</p>
+    <form id="fb1" novalidate>
+      <label for="fbe">Email you used to download the app</label>
+      <input id="fbe" type="email" autocomplete="email" placeholder="name@example.com" required>
+      <label for="fbi">Your WeBOC or PSW ID</label>
+      <input id="fbi" type="text" autocomplete="off" maxlength="13" placeholder="TR-0-0123456 or UN-00-0123396">
+      <input class="hp" id="fbh" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="fbm" id="fbm1" role="status"></p>
+      <div class="row"><button class="btn" id="fbgo1" type="submit">Send code</button><button class="btn ghost" id="fbc1" type="button">Cancel</button></div>
+    </form>
+  </div>
+
+  <div id="fbs2" hidden>
+    <h2>Write your review</h2>
+    <p class="sub" id="fbsent"></p>
+    <form id="fb2" novalidate>
+      <div class="dg">
+        <div><label for="fbc">6-digit code</label><input id="fbc" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+        <div><span class="fbl">Your rating</span><div class="stars" id="fbst" role="radiogroup" aria-label="Rating"></div></div>
+        <div><label for="fbn">Name to show</label><input id="fbn" type="text" maxlength="60" autocomplete="name"></div>
+        <div><label for="fbo">Company</label><input id="fbo" type="text" maxlength="80" autocomplete="organization"></div>
+      </div>
+      <label for="fbt">Your feedback <small id="fbcnt">0/400</small></label>
+      <textarea id="fbt" rows="4" maxlength="400" placeholder="What did the app save or improve for you?"></textarea>
+      <label class="chk"><input id="fbk" type="checkbox"> I allow my name, company and feedback to be published on this website.</label>
+      <p class="fbm" id="fbm2" role="status"></p>
+      <div class="row"><button class="btn" id="fbgo2" type="submit">Submit review</button><button class="btn ghost" id="fbback" type="button">Back</button></div>
+    </form>
+  </div>
+
+  <div id="fbs3" hidden>
+    <h2>Thank you!</h2>
+    <p>Your feedback was received. It will appear in the Testimonials section after approval.</p>
+    <div class="row"><button class="btn" id="fbdone" type="button">Close</button></div>
+  </div>
+</dialog>
+
+<!-- ===== NEW: TESTIMONIALS + TEAM script ===== -->
+
+
+
+
+
+
+<script src="./js/script.js"></script>
+</body>
+</html>
